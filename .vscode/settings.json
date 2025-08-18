@@ -8,5 +8,6 @@
   },
   "files.associations": {
     "*.css": "postcss"
-  }
+  },
+  "kiroAgent.configureMCP": "Disabled"
 }
