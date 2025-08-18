@@ -1,28 +1,30 @@
-# WebExtension Vite Starter
+# Daily.dev Squad Sorter
 
-A [Vite](https://vitejs.dev/) powered WebExtension ([Chrome](https://developer.chrome.com/docs/extensions/reference/), [FireFox](https://addons.mozilla.org/en-US/developers/), etc.) starter template.
+A browser extension that enhances your Daily.dev experience by automatically scraping and sorting articles from squad pages. Built with Vue 3, Vite, and modern web extension APIs.
 
-<p align="center">
-<sub>Popup</sub><br/>
-<img width="655" src="https://user-images.githubusercontent.com/11247099/126741643-813b3773-17ff-4281-9737-f319e00feddc.png"><br/>
-<sub>Options Page</sub><br/>
-<img width="655" src="https://user-images.githubusercontent.com/11247099/126741653-43125b62-6578-4452-83a7-bee19be2eaa2.png"><br/>
-<sub>Inject Vue App into the Content Script</sub><br/>
-<img src="https://user-images.githubusercontent.com/11247099/130695439-52418cf0-e186-4085-8e19-23fe808a274e.png">
-</p>
+**Extension Interface**
+![Extension Interface](./extension/assets/Screenshot%20from%202025-08-18%2013-55-07.png)
+
+**Article Sorting Options**
+![Article Sorting Options](./extension/assets/Screenshot%20from%202025-08-18%2013-56-18.png)
+
+**Scraped Articles Grid View**
+![Scraped Articles Grid View](./extension/assets/Screenshot%20from%202025-08-18%2013-56-36.png)
+**Preview**
+![Scraped Articles Grid View](./extension/assets/last.png)
 
 ## Features
 
-- ⚡️ **Instant HMR** - use **Vite** on dev (no more refresh!)
-- 🥝 Vue 3 - Composition API, [`<script setup>` syntax](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0040-script-setup.md) and more!
-- 💬 Effortless communications - powered by [`webext-bridge`](https://github.com/antfu/webext-bridge) and [VueUse](https://github.com/antfu/vueuse) storage
-- 🌈 [UnoCSS](https://github.com/unocss/unocss) - The instant on-demand Atomic CSS engine.
-- 🦾 [TypeScript](https://www.typescriptlang.org/) - type safe
-- 📦 [Components auto importing](./src/components)
-- 🌟 [Icons](./src/components) - Access to icons from any iconset directly
-- 🖥 Content Script - Use Vue even in content script
-- 🌍 WebExtension - isomorphic extension for Chrome, Firefox, and others
-- 📃 Dynamic `manifest.json` with full type support
+- 🚀 **Auto-scraping** - Automatically scrapes all articles from Daily.dev squad pages on first visit
+- 📊 **Smart Sorting** - Sort articles by upvotes, comments, newest, or oldest
+- 💾 **Persistent Storage** - Uses IndexedDB to store scraped data locally
+- 🔄 **Manual Refresh** - Refresh squad data anytime with a single click
+- 🎯 **Squad Detection** - Automatically detects when you're on a Daily.dev squad page
+- 📱 **Responsive UI** - Clean, modern interface that doesn't interfere with browsing
+- ⚡️ **Instant HMR** - Vite-powered development with hot module replacement
+- 🥝 **Vue 3** - Built with Composition API and `<script setup>` syntax
+- 🦾 **TypeScript** - Fully type-safe codebase
+- 🌍 **Cross-browser** - Works on Chrome, Firefox, and other WebExtension-compatible browsers
 
 ## Pre-packed
 
@@ -59,80 +61,126 @@ A [Vite](https://vitejs.dev/) powered WebExtension ([Chrome](https://developer.c
 - [npm-run-all](https://github.com/mysticatea/npm-run-all) - Run multiple npm-scripts in parallel or sequential
 - [web-ext](https://github.com/mozilla/web-ext) - Streamlined experience for developing web extensions
 
-## Use the Template
+## Installation
 
-### GitHub Template
+### From Source
 
-[Create a repo from this template on GitHub](https://github.com/antfu/vitesse-webext/generate).
-
-### Clone to local
-
-If you prefer to do it manually with the cleaner git history
+Clone the repository and install dependencies:
 
 > If you don't have pnpm installed, run: npm install -g pnpm
 
 ```bash
-npx degit antfu/vitesse-webext my-webext
-cd my-webext
+git clone https://github.com/your-username/daily-de-sort.git
+cd daily-de-sort
 pnpm i
 ```
 
-## Usage
+## How It Works
+
+1. **Auto-Detection**: When you visit a Daily.dev squad page for the first time, the extension automatically detects it
+2. **Auto-Scraping**: It scrolls through the entire page to load all articles and extracts their data (title, upvotes, comments, links)
+3. **Data Storage**: All scraped data is stored locally in IndexedDB for fast access
+4. **Sorting Options**: Use the floating widget to sort articles by:
+   - Most upvotes
+   - Most comments
+   - Newest first
+   - Oldest first
+5. **Grid View**: View all articles in a clean grid layout with thumbnails and metadata
 
 ### Folders
 
-- `src` - main source.
-  - `contentScript` - scripts and components to be injected as `content_script`
-  - `background` - scripts for background.
-  - `components` - auto-imported Vue components that are shared in popup and options page.
-  - `styles` - styles shared in popup and options page
-  - `assets` - assets used in Vue components
-  - `manifest.ts` - manifest for the extension.
-- `extension` - extension package root.
-  - `assets` - static assets (mainly for `manifest.json`).
-  - `dist` - built files, also serve stub entry for Vite on development.
-- `scripts` - development and bundling helper scripts.
+- `src` - main source code
+  - `contentScripts` - injected scripts that run on Daily.dev pages
+  - `background` - background service worker
+  - `sidepanel` - side panel interface (future feature)
+  - `services` - core services for scraping, storage, and squad detection
+  - `components` - reusable Vue components
+  - `manifest.ts` - extension manifest configuration
+- `extension` - built extension files
+  - `assets` - static assets and screenshots
+  - `dist` - compiled extension files
+- `scripts` - build and development scripts
 
 ### Development
+
+Start the development server:
 
 ```bash
 pnpm dev
 ```
 
-Then **load extension in browser with the `extension/` folder**.
+Then **load the extension in your browser**:
 
-For Firefox developers, you can run the following command instead:
+1. Open Chrome/Edge and go to `chrome://extensions/`
+2. Enable "Developer mode"
+3. Click "Load unpacked" and select the `extension/` folder
+
+For Firefox developers:
 
 ```bash
 pnpm dev-firefox
 ```
 
-`web-ext` auto reload the extension when `extension/` files changed.
+This will automatically open Firefox with the extension loaded and auto-reload on changes.
 
-> While Vite handles HMR automatically in the most of the case, [Extensions Reloader](https://chrome.google.com/webstore/detail/fimgfedafeadlieiabdeeaodndnlbhid) is still recommended for cleaner hard reloading.
+> [Extensions Reloader](https://chrome.google.com/webstore/detail/fimgfedafeadlieiabdeeaodndnlbhid) is recommended for cleaner hard reloading during development.
+
+## Usage
+
+1. **Install the extension** following the installation steps above
+2. **Visit any Daily.dev squad page** (e.g., `https://app.daily.dev/squads/nuxtandvue`)
+3. **First visit**: The extension will automatically start scraping all articles
+4. **Use the floating widget** in the bottom-right corner to:
+   - View scraping progress
+   - Sort articles by different criteria
+   - Refresh squad data
+   - Clear stored data
+5. **Browse sorted articles** in the grid view with direct links to read more
 
 ## Using Gitpod
 
-If you have a web browser, you can get a fully pre-configured development environment with one click:
+Get a fully pre-configured development environment with one click:
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/antfu/vitesse-webext)
+[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/your-username/daily-de-sort)
 
 ### Build
 
-To build the extension, run
+To build the extension for production:
 
 ```bash
 pnpm build
 ```
 
-And then pack files under `extension`, you can upload `extension.crx` or `extension.xpi` to appropriate extension store.
+To create distribution packages:
+
+```bash
+pnpm pack
+```
+
+This creates:
+- `extension.zip` - for Chrome Web Store
+- `extension.crx` - Chrome extension package
+- `extension.xpi` - Firefox add-on package
+
+## Technical Stack
+
+This extension is built with modern web technologies:
+
+- **Vue 3** with Composition API and `<script setup>`
+- **TypeScript** for type safety
+- **Vite** for fast development and building
+- **UnoCSS** for utility-first styling
+- **IndexedDB** for local data persistence
+- **WebExtension APIs** for cross-browser compatibility
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Credits
 
-[![Volta](https://user-images.githubusercontent.com/904724/195351818-9e826ea9-12a0-4b06-8274-352743cd2047.png)](https://volta.net)
-
-This template is originally made for the [volta.net](https://volta.net) browser extension.
-
-## Variations
-
-This is a variant of [Vitesse](https://github.com/antfu/vitesse), check out the [full variations list](https://github.com/antfu/vitesse#variations).
+Built on top of the excellent [Vitesse WebExt](https://github.com/antfu/vitesse-webext) template by [@antfu](https://github.com/antfu)
